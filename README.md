@@ -26,7 +26,7 @@ A Python-based Finite Element Analysis (FEA) solver for 2D pin-jointed trusses. 
    ```
 
 ## Verification & Validation
-To ensure numerical accuracy, the solver was benchmarked against analytical structural mechanics solutions across three distinct problem classes created by AI:
+To ensure numerical accuracy, the solver was benchmarked against analytical structural mechanics solutions across three classical structural mechanics benchmarks:
 
 1. **2-Bar Inclined Truss (Statically Determinate):** Verified local-to-global coordinate transformations (`cos θ`, `sin θ`), axial elongations, and tension/compression sign conventions.
 2. **5-Bar King-Post Roof Truss (Zero-Force Member Detection):** Validated single-degree-of-freedom roller constraints and floating-point tolerance filtering to isolate the unloaded central king post.
