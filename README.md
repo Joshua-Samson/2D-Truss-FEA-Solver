@@ -4,6 +4,54 @@ A Python-based Finite Element Analysis (FEA) solver for 2D pin-jointed trusses. 
 
 ![Warren Bridge Truss Output](warren_truss_plot.png)
 
+### Sample Output (7-Bar Warren Bridge Truss)
+```text
+--- Internal Forces and Elongation of Nodes ---
++---------------+-------------------+-------------+--------------+
+| Member Name   |   Force Magnitude | Nature      |   Elongation |
++===============+===================+=============+==============+
+| A             |          17833.3  | Tension     |  0.000178333 |
++---------------+-------------------+-------------+--------------+
+| B             |          14833.3  | Tension     |  0.000148333 |
++---------------+-------------------+-------------+--------------+
+| C             |          21332.8  | Compression | -0.000192292 |
++---------------+-------------------+-------------+--------------+
+| D             |           9314.34 | Tension     |  8.39583e-05 |
++---------------+-------------------+-------------+--------------+
+| E             |          14722.7  | Tension     |  0.000132708 |
++---------------+-------------------+-------------+--------------+
+| F             |          26741.2  | Compression | -0.000241042 |
++---------------+-------------------+-------------+--------------+
+| G             |          23000    | Compression | -0.00023     |
++---------------+-------------------+-------------+--------------+
+
+--- Displacements of Nodes ---
++---------------------+----------------------+------------------+
+| Degree of Freedom   | Displacement Value   |   Reaction Force |
++=====================+======================+==================+
+| Node 1 (X)          | 0.000000 m           |  -6000           |
++---------------------+----------------------+------------------+
+| Node 1 (Y)          | 0.000000 m           |  17750           |
++---------------------+----------------------+------------------+
+| Node 2 (X)          | 0.000178 m           |      0           |
++---------------------+----------------------+------------------+
+| Node 2 (Y)          | -0.000653 m          |     -3.63798e-12 |
++---------------------+----------------------+------------------+
+| Node 3 (X)          | 0.000327 m           |      0           |
++---------------------+----------------------+------------------+
+| Node 3 (Y)          | 0.000000 m           |  22250           |
++---------------------+----------------------+------------------+
+| Node 4 (X)          | 0.000330 m           |     -1.09139e-11 |
++---------------------+----------------------+------------------+
+| Node 4 (Y)          | -0.000451 m          |      9.09495e-12 |
++---------------------+----------------------+------------------+
+| Node 5 (X)          | 0.000100 m           |      1.45519e-11 |
++---------------------+----------------------+------------------+
+| Node 5 (Y)          | -0.000441 m          |      0           |
++---------------------+----------------------+------------------+
+```
+*(Cross-sectional area = 0.002 m² and Young's Modulus = 200 GPa)*
+
 ## Key Features
 * **Direct Stiffness Method Engine:** Builds element stiffness matrices using member length (`L`), cross-sectional area (`A`), Young's modulus (`E`), and direction cosines (`cos θ`, `sin θ`), assembling them into a global stiffness matrix using Numpy (`[K]{U} = {F}`).
 * **Support Boundary Conditions:** Supports Pinned joints, Roller moving in X direction (X-Rollers) and Y-direction (Y-Rollers), and Free nodes by partitioning constrained degrees of freedom.
@@ -18,7 +66,7 @@ A Python-based Finite Element Analysis (FEA) solver for 2D pin-jointed trusses. 
    ```
 2. Install required dependencies:
    ```
-   pip install -r required_modules.txt
+   pip install -r requirements.txt
    ```
 3. Run the solver:
    ```
