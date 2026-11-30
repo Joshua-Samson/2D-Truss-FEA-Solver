@@ -98,19 +98,24 @@ while count!=node_num:
     if node_type in (1,2,3,4):
         x_coord=float(input(f"Enter x coordinate of node {node_id}: "))
         y_coord=float(input(f"Enter y coordinate of node {node_id}: "))
-        x_force=float(input("Enter external horizontal force acting on node (Newton): "))
-        y_force=float(input("Enter vertical force acting on node (Newton): "))
-        print()
-        node_coords[node_id]=(x_coord,y_coord)
-        ext_forces[dof1,0]=x_force
-        ext_forces[dof2,0]=y_force
-        if node_type==1:
-            fixed_dofs.append(dof1)
-            fixed_dofs.append(dof2)
-        elif node_type==2:
-            fixed_dofs.append(dof2)
-        elif node_type==3:
-            fixed_dofs.append(dof1)
+        if (x_coord,y_coord)not in node_coords.values():
+            x_force=float(input("Enter external horizontal force acting on node (Newton): "))
+            y_force=float(input("Enter vertical force acting on node (Newton): "))
+            print()
+            node_coords[node_id]=(x_coord,y_coord)
+            ext_forces[dof1,0]=x_force
+            ext_forces[dof2,0]=y_force
+            if node_type==1:
+                fixed_dofs.append(dof1)
+                fixed_dofs.append(dof2)
+            elif node_type==2:
+                fixed_dofs.append(dof2)
+            elif node_type==3:
+                fixed_dofs.append(dof1)
+        else:
+            print("Node coordinates are equal to a previous one...try again")
+            print()
+            count-=1
     else:
         print("Invalid node type..try again")
         print()
@@ -131,8 +136,8 @@ if member_num!=0:
         node1=int(input("Enter start node ID of member: "))
         node2=int(input("Enter end node ID of member: "))
         if node1 in node_coords and node2 in node_coords and node1!=node2:
-            area=float(input(f"Enter cross sectional area of member {mem_id}: "))
-            young_mod=float(input(f"Enter Young's Modulus of member {mem_id}: "))
+            area=float(input(f"Enter cross sectional area of member {mem_id} (m²): "))
+            young_mod=float(input(f"Enter Young's Modulus of member {mem_id} (Pa): "))
             p1=node_coords[node1]
             p2=node_coords[node2]
             l1=np.array(p1)
